@@ -13,7 +13,7 @@ help:
 	@echo "build-sale      - build Sale"
 	@echo "build-burn      - build Burn"
 	@echo "build-vesting   - build Vesting"
-	@echo "idl             - generate the Sale and Vesting IDLs into target/idl"
+	@echo "idl             - generate the Sale, Burn and Vesting IDLs into target/idl"
 	@echo "test            - build and test the whole workspace"
 	@echo "test-sale       - build and test Sale and Burn (shared environment)"
 	@echo "test-vesting    - build and test Vesting"
@@ -49,6 +49,7 @@ build-vesting:
 
 idl: build
 	anchor idl build --program-name sale -o target/idl/sale.json
+	anchor idl build --program-name burn -o target/idl/burn.json
 	anchor idl build --program-name vesting -o target/idl/vesting.json
 
 test: build
